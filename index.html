@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EagleAI — Lovable for MLOps</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hero-bg {
+      background: var(--black);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% 60%, rgba(0,102,204,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-dark);
+      margin-bottom: 16px;
+    }
+    .hero-headline {
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1.07;
+      letter-spacing: -0.28px;
+      color: var(--on-dark);
+      margin-bottom: 16px;
+      max-width: 760px;
+    }
+    .hero-tagline {
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--muted-dark);
+      margin-bottom: 36px;
+      max-width: 560px;
+    }
+    .hero-screen {
+      margin-top: 64px;
+      max-width: 880px;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    }
+    .hero-screen-bar {
+      height: 36px;
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 7px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .window-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+    }
+    .dot-red    { background: #ff5f57; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green  { background: #28c941; }
+    .hero-screen-content {
+      background: #111;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 200px 1fr 220px;
+      gap: 0;
+      height: 360px;
+    }
+    .mini-sidebar {
+      border-right: 1px solid rgba(255,255,255,0.07);
+      padding: 16px 12px;
+    }
+    .mini-logo { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 20px; }
+    .mini-logo span { color: var(--blue-dark); }
+    .mini-nav-item {
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 2px;
+    }
+    .mini-nav-item.active {
+      background: rgba(0,102,204,0.25);
+      color: var(--blue-dark);
+      font-weight: 600;
+    }
+    .mini-chat { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .mini-bubble-ai {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.8);
+      max-width: 80%;
+      line-height: 1.5;
+    }
+    .mini-bubble-user {
+      background: rgba(0,102,204,0.5);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #fff;
+      max-width: 75%;
+      align-self: flex-end;
+      line-height: 1.5;
+    }
+    .mini-result {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+    }
+    .mini-result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .mini-result-row:last-child { border-bottom: none; }
+    .mini-result-row span:first-child { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.5); }
+    .mini-result-row .hi { color: #ff6b6b; font-weight: 600; }
+    .mini-right {
+      border-left: 1px solid rgba(255,255,255,0.07);
+      padding: 16px 14px;
+    }
+    .mini-stat { margin-bottom: 16px; }
+    .mini-stat-val { font-size: 22px; font-weight: 600; color: #fff; }
+    .mini-stat-val.warn { color: #f59e0b; }
+    .mini-stat-lbl { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 1px; }
+    .mini-step {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+    }
+    .mini-step-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: rgba(26,122,69,0.3);
+      border: 1.5px solid #1a7a45;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Feature tiles */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--hairline);
+    }
+    .feature-cell {
+      background: var(--canvas);
+      padding: 48px 36px;
+      text-align: left;
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #e8f0fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+    .feature-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.374px;
+      margin-bottom: 8px;
+    }
+    .feature-body {
+      font-size: 15px;
+      color: var(--ink-48);
+      line-height: 1.55;
+      letter-spacing: -0.224px;
+    }
+
+    @media (max-width: 834px) {
+      .hero-headline { font-size: 40px; }
+      .hero-screen-content { grid-template-columns: 1fr; height: auto; }
+      .mini-sidebar, .mini-right { display: none; }
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero-headline { font-size: 32px; }
+      .hero-tagline  { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Global Nav -->
+<nav class="global-nav">
+  <div class="nav-links">
+    <a href="chat.html">Chat</a>
+    <a href="pipelines.html">Pipelines</a>
+    <a href="models.html">Models</a>
+    <a href="reports.html">Reports</a>
+  </div>
+  <a href="index.html" style="color:#fff;font-size:18px;text-decoration:none;">&#x25C6;</a>
+  <div class="nav-actions">
+    <a href="chat.html">Open Platform</a>
+    <a href="#">Sign In</a>
+  </div>
+</nav>
+
+<!-- Hero tile -->
+<section class="hero-bg">
+  <div class="hero-eyebrow">EagleAI</div>
+  <h1 class="hero-headline">Lovable for MLOps.</h1>
+  <p class="hero-tagline">Describe what you need. EagleAI configures, runs, and explains your ML pipeline — no code, no config files, no data science expertise required.</p>
+  <div class="tile-ctas">
+    <a href="chat.html" class="btn-primary">Try the platform</a>
+    <a href="#features" class="btn-ghost" style="color:var(--blue-dark);border-color:var(--blue-dark);">See how it works</a>
+  </div>
+
+  <!-- Mini app screenshot -->
+  <div class="hero-screen" style="position:relative;z-index:1;">
+    <div class="hero-screen-bar">
+      <div class="window-dot dot-red"></div>
+      <div class="window-dot dot-yellow"></div>
+      <div class="window-dot dot-green"></div>
+    </div>
+    <div class="hero-screen-content">
+      <div class="mini-sidebar">
+        <div class="mini-logo">Eagle<span>AI</span></div>
+        <div class="mini-nav-item active">&#x25A0; Chat</div>
+        <div class="mini-nav-item">&#x26A1; Pipelines</div>
+        <div class="mini-nav-item">&#x1F4CA; Models</div>
+        <div class="mini-nav-item">&#x1F5C2; Reports</div>
+      </div>
+      <div class="mini-chat">
+        <div class="mini-bubble-ai">Good morning. Ready to run anomaly detection, train a model, or generate forecasts.</div>
+        <div class="mini-bubble-user">Detect anomalies in this month's wire transfers. Use all three models.</div>
+        <div class="mini-bubble-ai">
+          Ensemble detection — LightGBM, XGBoost, RandomForest. Confirm:
+          <div class="mini-result" style="margin-top:7px;font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.8;">
+            <span style="color:#2997ff;">workload</span>: <span style="color:#34d399;">"detect"</span><br>
+            <span style="color:#2997ff;">models</span>: <span style="color:#34d399;">["lgbm","xgb","rf"]</span><br>
+            <span style="color:#2997ff;">vote_threshold</span>: <span style="color:#34d399;">2</span>
+          </div>
+        </div>
+        <div class="mini-bubble-user">Looks right. Run it.</div>
+        <div class="mini-bubble-ai">
+          Detection complete. 31 of 11,284 flagged.
+          <div class="mini-result" style="margin-top:7px;">
+            <div class="mini-result-row"><span>TXN-88241</span><span class="hi">+34%</span></div>
+            <div class="mini-result-row"><span>TXN-74409</span><span class="hi">+28%</span></div>
+            <div class="mini-result-row"><span>TXN-91102</span><span style="color:#f59e0b;font-weight:600;">+17%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mini-right">
+        <div class="mini-stat"><div class="mini-stat-val warn">31</div><div class="mini-stat-lbl">Flagged</div></div>
+        <div class="mini-stat"><div class="mini-stat-val">3m 4s</div><div class="mini-stat-lbl">Runtime</div></div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;">Pipeline</div>
+        <div class="mini-step"><div class="mini-step-dot"></div>Config validated</div>
+        <div class="mini-step"><div class="mini-step-dot"></div>Cluster started</div>
+        <div class="mini-step"><div class="mini-step-dot"></div>Inference done</div>
+        <div class="mini-step"><div class="mini-step-dot"></div>Results written</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature grid -->
+<section id="features" class="feature-grid">
+  <div class="feature-cell">
+    <div class="feature-icon">&#x1F4AC;</div>
+    <div class="feature-title">Plain language pipelines</div>
+    <div class="feature-body">Describe your intent. EagleAI generates a valid pipeline configuration, shows it to you for review, and submits it — without you touching a single config field.</div>
+  </div>
+  <div class="feature-cell">
+    <div class="feature-icon">&#x1F9E0;</div>
+    <div class="feature-title">Ensemble anomaly detection</div>
+    <div class="feature-body">LightGBM, XGBoost, and RandomForest run in parallel with majority-vote consensus. One model's noise is another's signal — the ensemble decides together.</div>
+  </div>
+  <div class="feature-cell">
+    <div class="feature-icon">&#x1F4CA;</div>
+    <div class="feature-title">Results you can read</div>
+    <div class="feature-body">No raw model output. EagleAI reads the inference results and returns a plain-language summary with the key findings, ranked by severity.</div>
+  </div>
+</section>
+
+<!-- Platform tile (dark) -->
+<section class="tile tile-dark">
+  <div class="tile-inner">
+    <div class="tile-eyebrow">The platform</div>
+    <h2 class="tile-headline-lg">Built on AWS.<br>Built to deploy anywhere.</h2>
+    <p class="tile-tagline">Every customer gets their own isolated deployment — EKS, RDS, Databricks, and the agent — provisioned from a single CloudFormation template.</p>
+    <div class="tile-ctas">
+      <a href="pipelines.html" class="btn-primary">View pipelines</a>
+      <a href="models.html" class="btn-ghost" style="color:var(--blue-dark);border-color:var(--blue-dark);">Explore models</a>
+    </div>
+    <div style="margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);">
+      <div style="padding:32px 28px;background:rgba(255,255,255,0.04);border-right:1px solid rgba(255,255,255,0.08);">
+        <div style="font-size:40px;font-weight:600;color:#fff;letter-spacing:-0.28px;">3</div>
+        <div style="font-size:15px;color:var(--muted-dark);margin-top:4px;">ML workload types</div>
+      </div>
+      <div style="padding:32px 28px;background:rgba(255,255,255,0.04);border-right:1px solid rgba(255,255,255,0.08);">
+        <div style="font-size:40px;font-weight:600;color:#fff;letter-spacing:-0.28px;">3</div>
+        <div style="font-size:15px;color:var(--muted-dark);margin-top:4px;">Ensemble models</div>
+      </div>
+      <div style="padding:32px 28px;background:rgba(255,255,255,0.04);">
+        <div style="font-size:40px;font-weight:600;color:#fff;letter-spacing:-0.28px;">&lt;5m</div>
+        <div style="font-size:15px;color:var(--muted-dark);margin-top:4px;">End-to-end pipeline</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Workloads tile (parchment) -->
+<section class="tile tile-parch">
+  <div class="tile-inner">
+    <div class="tile-eyebrow">Workloads</div>
+    <h2 class="tile-headline-lg">Train. Detect. Predict.</h2>
+    <p class="tile-tagline">Three ML workloads, one conversational interface.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;text-align:left;">
+      <div style="background:var(--canvas);border:1px solid var(--hairline);border-radius:18px;padding:28px;">
+        <div style="font-size:13px;font-weight:600;color:var(--blue);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px;">Train</div>
+        <div style="font-size:19px;font-weight:600;color:var(--ink);margin-bottom:8px;letter-spacing:-0.374px;">Build a model</div>
+        <div style="font-size:14px;color:var(--ink-48);line-height:1.55;">"Build an anomaly detection model on my last 6 months of transactions."</div>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--hairline);font-size:13px;color:var(--ink-48);">Returns model accuracy, F1 score, and artifact saved to S3.</div>
+      </div>
+      <div style="background:var(--canvas);border:1px solid var(--hairline);border-radius:18px;padding:28px;">
+        <div style="font-size:13px;font-weight:600;color:var(--blue);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px;">Detect</div>
+        <div style="font-size:19px;font-weight:600;color:var(--ink);margin-bottom:8px;letter-spacing:-0.374px;">Find anomalies</div>
+        <div style="font-size:14px;color:var(--ink-48);line-height:1.55;">"Run anomaly detection on today's wire transfers using all three models."</div>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--hairline);font-size:13px;color:var(--ink-48);">Returns ranked anomaly list with deviation scores and risk levels.</div>
+      </div>
+      <div style="background:var(--canvas);border:1px solid var(--hairline);border-radius:18px;padding:28px;">
+        <div style="font-size:13px;font-weight:600;color:var(--blue);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px;">Predict</div>
+        <div style="font-size:19px;font-weight:600;color:var(--ink);margin-bottom:8px;letter-spacing:-0.374px;">Forecast ahead</div>
+        <div style="font-size:14px;color:var(--ink-48);line-height:1.55;">"Predict next month's transaction volumes for the EMEA portfolio."</div>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--hairline);font-size:13px;color:var(--ink-48);">Returns time-series predictions with confidence intervals.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA tile (dark) -->
+<section class="tile tile-ink" style="padding:120px 22px;">
+  <div class="tile-inner">
+    <h2 class="tile-headline" style="color:var(--on-dark);font-size:48px;">Ready to run your first pipeline?</h2>
+    <p class="tile-tagline" style="color:var(--muted-dark);margin-bottom:36px;">No setup. No config files. Just describe what you need.</p>
+    <a href="chat.html" class="btn-primary" style="font-size:18px;padding:14px 34px;">Open EagleAI</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <a href="chat.html" class="footer-link">Chat</a>
+        <a href="pipelines.html" class="footer-link">Pipelines</a>
+        <a href="models.html" class="footer-link">Models</a>
+        <a href="reports.html" class="footer-link">Reports</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Workloads</div>
+        <a href="#" class="footer-link">Anomaly Detection</a>
+        <a href="#" class="footer-link">Model Training</a>
+        <a href="#" class="footer-link">Forecasting</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Infrastructure</div>
+        <a href="#" class="footer-link">Amazon EKS</a>
+        <a href="#" class="footer-link">Databricks</a>
+        <a href="#" class="footer-link">Amazon Bedrock</a>
+        <a href="#" class="footer-link">CloudFormation</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <a href="#" class="footer-link">Documentation</a>
+        <a href="#" class="footer-link">Architecture Guide</a>
+        <a href="#" class="footer-link">Contact Avahi</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      Copyright &copy; 2026 EagleAI LLC. All rights reserved. &nbsp;|&nbsp;
+      Built by Avahi &nbsp;|&nbsp;
+      <a href="#" style="color:var(--blue);">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EagleAI — Models</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page-wrap { max-width: 1100px; margin: 0 auto; padding: 48px 22px 80px; }
+    .models-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-top: 36px; }
+    .model-card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: 18px; padding: 28px; }
+    .model-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--hairline); }
+    .model-card-name { font-size: 19px; font-weight: 600; color: var(--ink); letter-spacing: -0.374px; }
+    .model-card-ver { font-size: 12px; color: var(--ink-48); margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
+    .accuracy-bar-wrap { height: 5px; background: var(--hairline); border-radius: 9999px; overflow: hidden; margin-top: 5px; }
+    .accuracy-bar { height: 100%; background: var(--blue); border-radius: 9999px; }
+    .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--hairline); font-size: 13px; }
+    .metric-row:last-of-type { border-bottom: none; }
+    .metric-key { color: var(--ink-48); }
+    .metric-val { font-weight: 600; color: var(--ink); font-family: 'JetBrains Mono', monospace; }
+    .metric-val.green { color: #1a7a45; }
+    .registry-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .registry-table th { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-48); padding: 10px 16px; text-align: left; background: var(--parchment); border-bottom: 1px solid var(--hairline); }
+    .registry-table td { padding: 12px 16px; border-bottom: 1px solid var(--hairline); color: var(--ink); vertical-align: middle; }
+    .registry-table tr:last-child td { border-bottom: none; }
+    .registry-table tr:hover td { background: var(--parchment); }
+    .section-head { font-size: 21px; font-weight: 600; letter-spacing: -0.374px; color: var(--ink); margin-bottom: 5px; }
+    .section-sub { font-size: 15px; color: var(--ink-48); margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+
+<nav class="global-nav">
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="chat.html">Chat</a>
+    <a href="pipelines.html">Pipelines</a>
+    <a href="models.html" style="color:#fff;font-weight:600;">Models</a>
+    <a href="reports.html">Reports</a>
+  </div>
+  <a href="index.html" style="color:#fff;font-size:18px;text-decoration:none;">&#x25C6;</a>
+  <div class="nav-actions"><a href="chat.html">New run</a><a href="#">Sign In</a></div>
+</nav>
+
+<div style="background:rgba(245,245,247,0.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:0.5px solid var(--hairline);height:52px;display:flex;align-items:center;padding:0 22px;justify-content:space-between;position:sticky;top:44px;z-index:99;">
+  <span style="font-size:21px;font-weight:600;letter-spacing:0.231px;">Models</span>
+  <div style="display:flex;gap:14px;align-items:center;">
+    <a href="#" style="font-size:14px;color:var(--ink-48);">S3 Registry</a>
+    <a href="chat.html" class="btn-primary-sm">Train new model</a>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- Current ensemble -->
+  <div class="section-head">Active ensemble — v3.1.2</div>
+  <div class="section-sub">Deployed Jun 8, 2026 · wire_transfers_q2_2026 training set · 3 models · majority-vote</div>
+
+  <div class="models-grid">
+
+    <!-- LightGBM -->
+    <div class="model-card">
+      <div class="model-card-header">
+        <div>
+          <div class="model-card-name">LightGBM</div>
+          <div class="model-card-ver">lgbm_v3.1.2 · Jun 8, 2026</div>
+        </div>
+        <span class="badge badge-success" style="font-size:12px;">Active</span>
+      </div>
+      <div style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+          <span style="color:var(--ink-48);">Accuracy</span>
+          <span style="font-weight:600;color:#1a7a45;">94.2%</span>
+        </div>
+        <div class="accuracy-bar-wrap"><div class="accuracy-bar" style="width:94.2%"></div></div>
+      </div>
+      <div class="metric-row"><span class="metric-key">F1 Score</span><span class="metric-val green">0.91</span></div>
+      <div class="metric-row"><span class="metric-key">Precision</span><span class="metric-val">0.93</span></div>
+      <div class="metric-row"><span class="metric-key">Recall</span><span class="metric-val">0.89</span></div>
+      <div class="metric-row"><span class="metric-key">Training records</span><span class="metric-val">48,221</span></div>
+      <div class="metric-row"><span class="metric-key">Train time</span><span class="metric-val">6m 12s</span></div>
+      <div class="metric-row"><span class="metric-key">Artifact</span><span class="metric-val" style="font-size:11px;">s3://eagleai-models/lgbm_v3.1.2</span></div>
+      <div style="margin-top:16px;display:flex;gap:8px;">
+        <a href="chat.html" class="btn-primary-sm">Run inference</a>
+        <button class="btn-ghost" style="font-size:13px;padding:6px 14px;">View history</button>
+      </div>
+    </div>
+
+    <!-- XGBoost -->
+    <div class="model-card">
+      <div class="model-card-header">
+        <div>
+          <div class="model-card-name">XGBoost</div>
+          <div class="model-card-ver">xgb_v3.1.2 · Jun 8, 2026</div>
+        </div>
+        <span class="badge badge-success" style="font-size:12px;">Active</span>
+      </div>
+      <div style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+          <span style="color:var(--ink-48);">Accuracy</span>
+          <span style="font-weight:600;color:#1a7a45;">93.7%</span>
+        </div>
+        <div class="accuracy-bar-wrap"><div class="accuracy-bar" style="width:93.7%"></div></div>
+      </div>
+      <div class="metric-row"><span class="metric-key">F1 Score</span><span class="metric-val green">0.90</span></div>
+      <div class="metric-row"><span class="metric-key">Precision</span><span class="metric-val">0.91</span></div>
+      <div class="metric-row"><span class="metric-key">Recall</span><span class="metric-val">0.89</span></div>
+      <div class="metric-row"><span class="metric-key">Training records</span><span class="metric-val">48,221</span></div>
+      <div class="metric-row"><span class="metric-key">Train time</span><span class="metric-val">7m 44s</span></div>
+      <div class="metric-row"><span class="metric-key">Artifact</span><span class="metric-val" style="font-size:11px;">s3://eagleai-models/xgb_v3.1.2</span></div>
+      <div style="margin-top:16px;display:flex;gap:8px;">
+        <a href="chat.html" class="btn-primary-sm">Run inference</a>
+        <button class="btn-ghost" style="font-size:13px;padding:6px 14px;">View history</button>
+      </div>
+    </div>
+
+    <!-- RandomForest -->
+    <div class="model-card">
+      <div class="model-card-header">
+        <div>
+          <div class="model-card-name">RandomForest</div>
+          <div class="model-card-ver">rf_v3.1.2 · Jun 8, 2026</div>
+        </div>
+        <span class="badge badge-success" style="font-size:12px;">Active</span>
+      </div>
+      <div style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+          <span style="color:var(--ink-48);">Accuracy</span>
+          <span style="font-weight:600;color:#1a7a45;">91.1%</span>
+        </div>
+        <div class="accuracy-bar-wrap"><div class="accuracy-bar" style="width:91.1%"></div></div>
+      </div>
+      <div class="metric-row"><span class="metric-key">F1 Score</span><span class="metric-val green">0.88</span></div>
+      <div class="metric-row"><span class="metric-key">Precision</span><span class="metric-val">0.90</span></div>
+      <div class="metric-row"><span class="metric-key">Recall</span><span class="metric-val">0.86</span></div>
+      <div class="metric-row"><span class="metric-key">Training records</span><span class="metric-val">48,221</span></div>
+      <div class="metric-row"><span class="metric-key">Train time</span><span class="metric-val">4m 26s</span></div>
+      <div class="metric-row"><span class="metric-key">Artifact</span><span class="metric-val" style="font-size:11px;">s3://eagleai-models/rf_v3.1.2</span></div>
+      <div style="margin-top:16px;display:flex;gap:8px;">
+        <a href="chat.html" class="btn-primary-sm">Run inference</a>
+        <button class="btn-ghost" style="font-size:13px;padding:6px 14px;">View history</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Version history -->
+  <div style="margin-top:56px;">
+    <div class="section-head">Version history</div>
+    <div class="section-sub">All model artifacts saved to S3 · sorted by training date</div>
+    <div style="background:var(--canvas);border:1px solid var(--hairline);border-radius:18px;overflow:hidden;">
+      <table class="registry-table">
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Models</th>
+            <th>Trained</th>
+            <th>Dataset</th>
+            <th>Best F1</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;">v3.1.2</span></td>
+            <td style="font-size:13px;">LightGBM, XGBoost, RF</td>
+            <td style="color:var(--ink-48);font-size:13px;">Jun 8, 2026</td>
+            <td style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-48);">wire_transfers_q2_2026</td>
+            <td style="font-weight:600;color:#1a7a45;">0.91</td>
+            <td><span class="badge badge-success">Active</span></td>
+            <td><a href="#" style="color:var(--blue);font-size:13px;text-decoration:none;">Details ›</a></td>
+          </tr>
+          <tr>
+            <td><span style="font-family:'JetBrains Mono',monospace;font-size:13px;">v3.1.1</span></td>
+            <td style="font-size:13px;">LightGBM, XGBoost, RF</td>
+            <td style="color:var(--ink-48);font-size:13px;">May 14, 2026</td>
+            <td style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-48);">wire_transfers_q1_2026</td>
+            <td style="color:var(--ink-80);">0.89</td>
+            <td><span class="badge badge-queued" style="background:#f0f0f5;color:var(--ink-48);">Archived</span></td>
+            <td><a href="#" style="color:var(--blue);font-size:13px;text-decoration:none;">Details ›</a></td>
+          </tr>
+          <tr>
+            <td><span style="font-family:'JetBrains Mono',monospace;font-size:13px;">v3.0.0</span></td>
+            <td style="font-size:13px;">LightGBM, XGBoost, RF</td>
+            <td style="color:var(--ink-48);font-size:13px;">Feb 22, 2026</td>
+            <td style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-48);">wire_transfers_2025</td>
+            <td style="color:var(--ink-80);">0.87</td>
+            <td><span class="badge badge-queued" style="background:#f0f0f5;color:var(--ink-48);">Archived</span></td>
+            <td><a href="#" style="color:var(--blue);font-size:13px;text-decoration:none;">Details ›</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div><div class="footer-col-title">Platform</div><a href="chat.html" class="footer-link">Chat</a><a href="pipelines.html" class="footer-link">Pipelines</a><a href="models.html" class="footer-link">Models</a></div>
+      <div><div class="footer-col-title">Workloads</div><a href="#" class="footer-link">Anomaly Detection</a><a href="#" class="footer-link">Training</a><a href="#" class="footer-link">Forecasting</a></div>
+      <div><div class="footer-col-title">Infrastructure</div><a href="#" class="footer-link">Amazon EKS</a><a href="#" class="footer-link">Databricks</a><a href="#" class="footer-link">Amazon Bedrock</a></div>
+      <div><div class="footer-col-title">Support</div><a href="#" class="footer-link">Documentation</a><a href="#" class="footer-link">Contact Avahi</a></div>
+    </div>
+    <div class="footer-legal">Copyright &copy; 2026 EagleAI LLC. All rights reserved. Built by Avahi.</div>
+  </div>
+</footer>
+
+</body>
+</html>

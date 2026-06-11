@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EagleAI — Pipelines</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page-wrap { max-width: 1100px; margin: 0 auto; padding: 48px 22px 80px; }
+    .page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; }
+    .page-title { font-size: 34px; font-weight: 600; letter-spacing: -0.374px; color: var(--ink); }
+    .page-sub { font-size: 17px; color: var(--ink-48); margin-top: 5px; }
+    .filter-row { display: flex; gap: 10px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
+    .filter-chip {
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
+      color: var(--ink-80);
+      font-family: inherit;
+      transition: all 0.1s;
+    }
+    .filter-chip.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      font-weight: 600;
+    }
+    .table-wrap {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .pipeline-name { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: -0.12px; }
+    .pipeline-id { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-48); margin-top: 2px; }
+    .run-link { color: var(--blue); font-size: 13px; text-decoration: none; }
+    .run-link:hover { text-decoration: underline; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 40px; }
+    .summary-card {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .summary-val {
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: -0.374px;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .summary-lbl { font-size: 14px; color: var(--ink-48); margin-top: 5px; }
+  </style>
+</head>
+<body>
+
+<nav class="global-nav">
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="chat.html">Chat</a>
+    <a href="pipelines.html" style="color:#fff;font-weight:600;">Pipelines</a>
+    <a href="models.html">Models</a>
+    <a href="reports.html">Reports</a>
+  </div>
+  <a href="index.html" style="color:#fff;font-size:18px;text-decoration:none;">&#x25C6;</a>
+  <div class="nav-actions"><a href="chat.html">New run</a><a href="#">Sign In</a></div>
+</nav>
+
+<div style="background:rgba(245,245,247,0.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:0.5px solid var(--hairline);height:52px;display:flex;align-items:center;padding:0 22px;justify-content:space-between;position:sticky;top:44px;z-index:99;">
+  <span style="font-size:21px;font-weight:600;letter-spacing:0.231px;">Pipelines</span>
+  <a href="chat.html" class="btn-primary-sm">New run</a>
+</div>
+
+<div class="page-wrap">
+
+  <!-- Summary stats -->
+  <div class="stats-row">
+    <div class="summary-card">
+      <div class="summary-val">47</div>
+      <div class="summary-lbl">Total runs this month</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-val" style="color:#1a7a45;">44</div>
+      <div class="summary-lbl">Completed</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-val" style="color:#d68910;">2</div>
+      <div class="summary-lbl">Running</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-val" style="color:#c0392b;">1</div>
+      <div class="summary-lbl">Failed</div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-row">
+    <button class="filter-chip active" onclick="setFilter(this)">All</button>
+    <button class="filter-chip" onclick="setFilter(this)">Detect</button>
+    <button class="filter-chip" onclick="setFilter(this)">Train</button>
+    <button class="filter-chip" onclick="setFilter(this)">Predict</button>
+    <button class="filter-chip" onclick="setFilter(this)">Running</button>
+    <button class="filter-chip" onclick="setFilter(this)">Failed</button>
+    <div style="margin-left:auto;">
+      <input type="text" placeholder="Search pipelines…" style="padding:7px 16px;border:1px solid var(--hairline);border-radius:9999px;font-size:13px;font-family:inherit;outline:none;width:200px;color:var(--ink);background:var(--canvas);">
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table class="pipeline-table">
+      <thead>
+        <tr>
+          <th>Pipeline</th>
+          <th>Type</th>
+          <th>Dataset</th>
+          <th>Started</th>
+          <th>Duration</th>
+          <th>Status</th>
+          <th>Result</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="pipeline-name">Wire transfer detection</div><div class="pipeline-id">detect_20260611_0847</div></td>
+          <td><span class="badge" style="background:#e8f0fb;color:var(--blue);">Detect</span></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-48);">wire_jun_2026</td>
+          <td style="color:var(--ink-48);font-size:13px;">Jun 11, 9:06 AM</td>
+          <td style="font-size:13px;">3m 04s</td>
+          <td><span class="badge badge-success">Complete</span></td>
+          <td style="font-size:13px;">31 flagged</td>
+          <td><a href="chat.html" class="run-link">View ›</a></td>
+        </tr>
+        <tr>
+          <td><div class="pipeline-name">EMEA equity risk detect</div><div class="pipeline-id">detect_20260611_0712</div></td>
+          <td><span class="badge" style="background:#e8f0fb;color:var(--blue);">Detect</span></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-48);">equity_emea_jun_2026</td>
+          <td style="color:var(--ink-48);font-size:13px;">Jun 11, 7:12 AM</td>
+          <td style="font-size:13px;">2m 48s</td>
+          <td><span class="badge badge-success">Complete</span></td>
+          <td style="font-size:13px;">8 flagged</td>
+          <td><a href="#" class="run-link">View ›</a></td>
+        </tr>
+        <tr>
+          <td><div class="pipeline-name">Credit card fraud model</div><div class="pipeline-id">train_20260610_1544</div></td>
+          <td><span class="badge" style="background:#e3f5ec;color:#1a7a45;">Train</span></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-48);">cc_transactions_q2</td>
+          <td style="color:var(--ink-48);font-size:13px;">Jun 10, 3:44 PM</td>
+          <td style="font-size:13px;">18m 22s</td>
+          <td><span class="badge badge-success">Complete</span></td>
+          <td style="font-size:13px;">F1: 0.92</td>
+          <td><a href="models.html" class="run-link">View ›</a></td>
+        </tr>
+        <tr>
+          <td><div class="pipeline-name">Q2 volume forecast</div><div class="pipeline-id">predict_20260610_0920</div></td>
+          <td><span class="badge" style="background:#f5eeff;color:#7c3aed;">Predict</span></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-48);">txn_volumes_2024_2026</td>
+          <td style="color:var(--ink-48);font-size:13px;">Jun 10, 9:20 AM</td>
+          <td style="font-size:13px;">4m 11s</td>
+          <td><span class="badge badge-success">Complete</span></td>
+          <td style="font-size:13px;">30-day forecast</td>
+          <td><a href="#" class="run-link">View ›</a></td>
+        </tr>
+        <tr>
+          <td><div class="pipeline-name">Overnight batch detection</div><div class="pipeline-id">detect_20260611_0030</div></td>
+          <td><span class="badge" style="background:#e8f0fb;color:var(--blue);">Detect</span></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-48);">batch_overnight_jun11</td>
+          <td style="color:var(--ink-48);font-size:13px;">Jun 11, 12:30 AM</td>
+          <td style="font-size:13px;">— </td>
+          <td><span class="badge badge-running">Running</span></td>
+          <td style="font-size:13px;color:var(--ink-48);">In progress…</td>
+          <td><a href="#" class="run-link">Monitor ›</a></td>
+        </tr>
+        <tr>
+          <td><div class="pipeline-name">FX anomaly sweep</div><div class="pipeline-id">detect_20260609_1602</div></td>
+          <td><span class="badge" style="background:#e8f0fb;color:var(--blue);">Detect</span></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-48);">fx_trades_jun_2026</td>
+          <td style="color:var(--ink-48);font-size:13px;">Jun 9, 4:02 PM</td>
+          <td style="font-size:13px;">2m 55s</td>
+          <td><span class="badge badge-success">Complete</span></td>
+          <td style="font-size:13px;">12 flagged</td>
+          <td><a href="#" class="run-link">View ›</a></td>
+        </tr>
+        <tr>
+          <td><div class="pipeline-name">Risk model retrain</div><div class="pipeline-id">train_20260608_0800</div></td>
+          <td><span class="badge" style="background:#e3f5ec;color:#1a7a45;">Train</span></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-48);">risk_metrics_h1_2026</td>
+          <td style="color:var(--ink-48);font-size:13px;">Jun 8, 8:00 AM</td>
+          <td style="font-size:13px;">—</td>
+          <td><span class="badge" style="background:#fde8e8;color:#c0392b;">Failed</span></td>
+          <td style="font-size:13px;color:#c0392b;">Schema error</td>
+          <td><a href="#" class="run-link">Retry ›</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;">
+    <span style="font-size:13px;color:var(--ink-48);">Showing 7 of 47 runs</span>
+    <div style="display:flex;gap:8px;">
+      <button class="filter-chip">Previous</button>
+      <button class="filter-chip active">1</button>
+      <button class="filter-chip">2</button>
+      <button class="filter-chip">3</button>
+      <button class="filter-chip">Next</button>
+    </div>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div><div class="footer-col-title">Platform</div><a href="chat.html" class="footer-link">Chat</a><a href="pipelines.html" class="footer-link">Pipelines</a><a href="models.html" class="footer-link">Models</a></div>
+      <div><div class="footer-col-title">Workloads</div><a href="#" class="footer-link">Anomaly Detection</a><a href="#" class="footer-link">Training</a><a href="#" class="footer-link">Forecasting</a></div>
+      <div><div class="footer-col-title">Infrastructure</div><a href="#" class="footer-link">Amazon EKS</a><a href="#" class="footer-link">Databricks</a><a href="#" class="footer-link">Amazon Bedrock</a></div>
+      <div><div class="footer-col-title">Support</div><a href="#" class="footer-link">Documentation</a><a href="#" class="footer-link">Contact Avahi</a></div>
+    </div>
+    <div class="footer-legal">Copyright &copy; 2026 EagleAI LLC. All rights reserved. Built by Avahi.</div>
+  </div>
+</footer>
+
+<script>
+  function setFilter(btn) {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>

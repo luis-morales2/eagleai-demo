@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EagleAI — Reports</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page-wrap { max-width: 1100px; margin: 0 auto; padding: 48px 22px 80px; }
+    .report-card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: 18px; overflow: hidden; margin-bottom: 20px; }
+    .report-header { padding: 24px 28px; border-bottom: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: flex-start; }
+    .report-title { font-size: 19px; font-weight: 600; color: var(--ink); letter-spacing: -0.374px; }
+    .report-meta { font-size: 13px; color: var(--ink-48); margin-top: 4px; }
+    .report-body { padding: 24px 28px; }
+    .report-summary { font-size: 15px; color: var(--ink-80); line-height: 1.6; margin-bottom: 24px; border-left: 3px solid var(--blue); padding-left: 16px; }
+    .findings-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .finding-card { background: var(--parchment); border-radius: 12px; padding: 16px; }
+    .finding-val { font-size: 28px; font-weight: 600; letter-spacing: -0.28px; color: var(--ink); line-height: 1.1; }
+    .finding-val.red { color: #c0392b; }
+    .finding-val.amber { color: #d68910; }
+    .finding-val.green { color: #1a7a45; }
+    .finding-lbl { font-size: 12px; color: var(--ink-48); margin-top: 4px; }
+    .anomaly-mini { border: 1px solid var(--hairline); border-radius: 10px; overflow: hidden; }
+    .anomaly-mini-head { display: grid; grid-template-columns: 1fr 80px 80px 70px; padding: 6px 12px; background: var(--parchment); font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-48); border-bottom: 1px solid var(--hairline); }
+    .anomaly-mini-row { display: grid; grid-template-columns: 1fr 80px 80px 70px; padding: 8px 12px; border-bottom: 1px solid var(--hairline); font-size: 13px; }
+    .anomaly-mini-row:last-child { border-bottom: none; }
+    .report-footer { padding: 16px 28px; border-top: 1px solid var(--hairline); background: var(--parchment); display: flex; justify-content: space-between; align-items: center; }
+    .section-head { font-size: 21px; font-weight: 600; letter-spacing: -0.374px; color: var(--ink); margin-bottom: 5px; }
+    .section-sub { font-size: 15px; color: var(--ink-48); margin-bottom: 28px; }
+  </style>
+</head>
+<body>
+
+<nav class="global-nav">
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="chat.html">Chat</a>
+    <a href="pipelines.html">Pipelines</a>
+    <a href="models.html">Models</a>
+    <a href="reports.html" style="color:#fff;font-weight:600;">Reports</a>
+  </div>
+  <a href="index.html" style="color:#fff;font-size:18px;text-decoration:none;">&#x25C6;</a>
+  <div class="nav-actions"><a href="chat.html">New run</a><a href="#">Sign In</a></div>
+</nav>
+
+<div style="background:rgba(245,245,247,0.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:0.5px solid var(--hairline);height:52px;display:flex;align-items:center;padding:0 22px;justify-content:space-between;position:sticky;top:44px;z-index:99;">
+  <span style="font-size:21px;font-weight:600;letter-spacing:0.231px;">Reports</span>
+  <div style="display:flex;gap:14px;align-items:center;">
+    <span style="font-size:14px;color:var(--ink-48);">June 2026</span>
+    <a href="chat.html" class="btn-primary-sm">New detection</a>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <div class="section-head">Detection reports</div>
+  <div class="section-sub">Auto-generated from completed pipeline runs · sorted by date</div>
+
+  <!-- Report 1 -->
+  <div class="report-card">
+    <div class="report-header">
+      <div>
+        <div class="report-title">Wire transfer anomaly detection — June 11, 2026</div>
+        <div class="report-meta">Pipeline detect_20260611_0847 · LightGBM + XGBoost + RandomForest · majority-vote</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="badge badge-success" style="font-size:12px;">Complete</span>
+        <button class="btn-ghost" style="font-size:13px;padding:6px 14px;">Export PDF</button>
+      </div>
+    </div>
+    <div class="report-body">
+      <div class="report-summary">
+        31 of 11,284 wire transfers were flagged by majority-vote ensemble consensus. 3 transactions exceeded 25% deviation from the June baseline and were flagged by all three models — these are recommended for immediate manual review. The overall flag rate of 0.27% is elevated relative to the May average of 0.19%.
+      </div>
+      <div class="findings-grid">
+        <div class="finding-card"><div class="finding-val red">31</div><div class="finding-lbl">Total flagged</div></div>
+        <div class="finding-card"><div class="finding-val red">3</div><div class="finding-lbl">High risk (3/3 models)</div></div>
+        <div class="finding-card"><div class="finding-val amber">28</div><div class="finding-lbl">Medium risk (2/3 models)</div></div>
+        <div class="finding-card"><div class="finding-val green">0.27%</div><div class="finding-lbl">Flag rate</div></div>
+      </div>
+      <div class="anomaly-mini">
+        <div class="anomaly-mini-head">
+          <span>Transaction</span><span>Amount</span><span>Deviation</span><span style="text-align:right;">Risk</span>
+        </div>
+        <div class="anomaly-mini-row">
+          <span><span class="txn-id">TXN-88241</span><span class="txn-type">Wire</span></span>
+          <span>$412,000</span><span class="dev-high">+34%</span>
+          <span style="text-align:right;"><span class="badge badge-high">High</span></span>
+        </div>
+        <div class="anomaly-mini-row">
+          <span><span class="txn-id">TXN-74409</span><span class="txn-type">Wire</span></span>
+          <span>$87,500</span><span class="dev-high">+28%</span>
+          <span style="text-align:right;"><span class="badge badge-high">High</span></span>
+        </div>
+        <div class="anomaly-mini-row">
+          <span><span class="txn-id">TXN-91102</span><span class="txn-type">Wire</span></span>
+          <span>$234,000</span><span class="dev-med">+17%</span>
+          <span style="text-align:right;"><span class="badge badge-med">Med</span></span>
+        </div>
+        <div class="anomaly-mini-row" style="color:var(--ink-48);font-size:12px;font-style:italic;">
+          <span colspan="4">+ 28 more medium-risk transactions</span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+    <div class="report-footer">
+      <span style="font-size:13px;color:var(--ink-48);">Generated Jun 11, 2026 · 9:09 AM · 3m 4s runtime</span>
+      <div style="display:flex;gap:8px;">
+        <a href="chat.html" class="btn-primary-sm">Ask follow-up</a>
+        <button class="btn-ghost" style="font-size:13px;padding:6px 14px;">Download CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report 2 -->
+  <div class="report-card">
+    <div class="report-header">
+      <div>
+        <div class="report-title">EMEA equity risk detection — June 11, 2026</div>
+        <div class="report-meta">Pipeline detect_20260611_0712 · LightGBM + XGBoost + RandomForest · majority-vote</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="badge badge-success" style="font-size:12px;">Complete</span>
+        <button class="btn-ghost" style="font-size:13px;padding:6px 14px;">Export PDF</button>
+      </div>
+    </div>
+    <div class="report-body">
+      <div class="report-summary">
+        8 of 3,142 EMEA equity trades were flagged. All 8 cleared two-model consensus; none reached three-model agreement. Flag rate of 0.25% is within expected bounds for the EMEA portfolio.
+      </div>
+      <div class="findings-grid">
+        <div class="finding-card"><div class="finding-val amber">8</div><div class="finding-lbl">Total flagged</div></div>
+        <div class="finding-card"><div class="finding-val green">0</div><div class="finding-lbl">High risk</div></div>
+        <div class="finding-card"><div class="finding-val amber">8</div><div class="finding-lbl">Medium risk</div></div>
+        <div class="finding-card"><div class="finding-val green">0.25%</div><div class="finding-lbl">Flag rate</div></div>
+      </div>
+    </div>
+    <div class="report-footer">
+      <span style="font-size:13px;color:var(--ink-48);">Generated Jun 11, 2026 · 7:15 AM · 2m 48s runtime</span>
+      <div style="display:flex;gap:8px;">
+        <a href="chat.html" class="btn-primary-sm">Ask follow-up</a>
+        <button class="btn-ghost" style="font-size:13px;padding:6px 14px;">Download CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report 3 — forecast -->
+  <div class="report-card">
+    <div class="report-header">
+      <div>
+        <div class="report-title">Q2 transaction volume forecast — June 10, 2026</div>
+        <div class="report-meta">Pipeline predict_20260610_0920 · 30-day horizon · wire + equity + FX</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="badge badge-success" style="font-size:12px;">Complete</span>
+        <button class="btn-ghost" style="font-size:13px;padding:6px 14px;">Export PDF</button>
+      </div>
+    </div>
+    <div class="report-body">
+      <div class="report-summary">
+        30-day forecast across three asset classes. Wire transfer volume projected to increase 12% through end of June driven by month-end settlement activity. FX volumes stable. Equity volumes slightly elevated with ±8% confidence interval.
+      </div>
+      <div class="findings-grid">
+        <div class="finding-card"><div class="finding-val green">+12%</div><div class="finding-lbl">Wire transfer vol.</div></div>
+        <div class="finding-card"><div class="finding-val" style="color:var(--ink);">+1%</div><div class="finding-lbl">FX volume</div></div>
+        <div class="finding-card"><div class="finding-val amber">+6%</div><div class="finding-lbl">Equity volume</div></div>
+        <div class="finding-card"><div class="finding-val green">±8%</div><div class="finding-lbl">Confidence interval</div></div>
+      </div>
+    </div>
+    <div class="report-footer">
+      <span style="font-size:13px;color:var(--ink-48);">Generated Jun 10, 2026 · 9:24 AM · 4m 11s runtime</span>
+      <div style="display:flex;gap:8px;">
+        <a href="chat.html" class="btn-primary-sm">Ask follow-up</a>
+        <button class="btn-ghost" style="font-size:13px;padding:6px 14px;">Download CSV</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div><div class="footer-col-title">Platform</div><a href="chat.html" class="footer-link">Chat</a><a href="pipelines.html" class="footer-link">Pipelines</a><a href="models.html" class="footer-link">Models</a></div>
+      <div><div class="footer-col-title">Workloads</div><a href="#" class="footer-link">Anomaly Detection</a><a href="#" class="footer-link">Training</a><a href="#" class="footer-link">Forecasting</a></div>
+      <div><div class="footer-col-title">Infrastructure</div><a href="#" class="footer-link">Amazon EKS</a><a href="#" class="footer-link">Databricks</a><a href="#" class="footer-link">Amazon Bedrock</a></div>
+      <div><div class="footer-col-title">Support</div><a href="#" class="footer-link">Documentation</a><a href="#" class="footer-link">Contact Avahi</a></div>
+    </div>
+    <div class="footer-legal">Copyright &copy; 2026 EagleAI LLC. All rights reserved. Built by Avahi.</div>
+  </div>
+</footer>
+
+</body>
+</html>
